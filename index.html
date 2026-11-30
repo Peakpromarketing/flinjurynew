@@ -26,6 +26,14 @@
   <!-- Critical LCP Hero Image Preload -->
   <link rel="preload" as="image" href="/assets/pack/background/mainstage-bg.jpg" fetchpriority="high" />
 
+  <!-- Editorial Typography: Lora & Plus Jakarta Sans (Non-Blocking + Metric-Matched Fallbacks for 0 CLS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  </noscript>
+
   <!-- Google Tag Manager (Preserved Container ID: GTM-KBZ4HHJ9) -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -53,7 +61,7 @@
         "description": "Boutique Florida personal injury trial law firm founded in 2002, representing injury victims across Palm Harbor, Clearwater, Largo, Holiday, and Tarpon Springs.",
         "foundingDate": "2002",
         "telephone": "+1-727-939-0000",
-        "priceRange": "Free Consultation / Contingency Fee",
+        "priceRange": "Contingency Fee",
         "founder": {
           "@type": "Person",
           "name": "John Andreopoulos",
@@ -202,33 +210,52 @@
 
   <!-- Shared Design System CSS (Extractable to /assets/css/site.css across all pages) -->
   <style>
-    /* Optional Self-Hosted Fonts Hook (Zero CLS Metric-Matched Fallbacks) */
+    @font-face {
+      font-family: "Lora Fallback";
+      src: local("Georgia"), local("Times New Roman");
+      size-adjust: 102%;
+      ascent-override: 96%;
+      descent-override: 24%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: "Jakarta Fallback";
+      src: local("Helvetica Neue"), local("Arial");
+      size-adjust: 101%;
+      ascent-override: 97%;
+      descent-override: 24%;
+      line-gap-override: 0%;
+    }
+
     :root {
-      --navy-950: #091529;
-      --navy-900: #11274B;
-      --navy-800: #1A3668;
-      --navy-700: #244785;
-      --sky-accent: #2EA3F2;      /* Decorative rules, dark-bg highlights */
-      --cta-blue: #0D65B8;        /* WCAG AA compliant 5.8:1 button fill with white text */
-      --cta-blue-hover: #094D8E;
+      --navy-950: #081326;
+      --navy-900: #0F2342;
+      --navy-800: #183461;
+      --navy-700: #224782;
+      --sky-accent: #2EA3F2;
+      --cta-blue: #0D65B8;         /* WCAG AA 5.8:1 contrast ratio with #FFFFFF */
+      --cta-blue-hover: #094C8C;
+      --warm-gold: #B68B3A;        /* Subtle editorial accent for law firm authority */
       --surface-white: #FFFFFF;
-      --surface-ivory: #F6F8FB;
-      --surface-tint: #EDF2F8;
-      --ink-900: #182232;
-      --ink-700: #334155;
-      --ink-500: #5B6B82;
-      --border-subtle: #DCE3EE;
+      --surface-alabaster: #FAF9F6;
+      --surface-slate: #F1F4F9;
+      --ink-900: #131D2E;
+      --ink-700: #364356;
+      --ink-500: #5A697E;
+      --border-light: #E2E7F0;
       --border-dark: rgba(255, 255, 255, 0.14);
       --gold-star: #D99B06;
 
-      --font-display: "Georgia", "Charter", "Cambria", Times, serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-display: "Lora", "Lora Fallback", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", "Jakarta Fallback", -apple-system, BlinkMacSystemFont, sans-serif;
 
-      --container-max: 1260px;
-      --radius-sm: 3px;
-      --radius-md: 6px;
-      --shadow-card: 0 10px 30px rgba(9, 21, 41, 0.06);
-      --shadow-elevated: 0 20px 45px rgba(9, 21, 41, 0.16);
+      --container-max: 1240px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --shadow-subtle: 0 4px 20px rgba(15, 35, 66, 0.045);
+      --shadow-card: 0 12px 32px rgba(15, 35, 66, 0.075);
+      --shadow-elevated: 0 24px 54px rgba(8, 19, 38, 0.18);
     }
 
     *, *::before, *::after {
@@ -243,7 +270,7 @@
     body {
       margin: 0;
       font-family: var(--font-sans);
-      font-size: 1.0625rem;
+      font-size: 1.03125rem;
       line-height: 1.72;
       color: var(--ink-700);
       background-color: var(--surface-white);
@@ -267,109 +294,116 @@
       color: var(--navy-900);
     }
 
-    /* Skip Link */
     .skip-link {
       position: fixed;
       top: 0;
       left: 1rem;
       z-index: 1000;
       background: var(--cta-blue);
-      color: #fff;
+      color: #FFFFFF;
       padding: 0.75rem 1.25rem;
       font-weight: 700;
+      border-radius: var(--radius-sm);
       text-decoration: none;
-      transform: translateY(-120%);
+      transform: translateY(-130%);
       transition: transform 0.2s ease;
     }
     .skip-link:focus {
-      transform: translateY(0.5rem);
+      transform: translateY(0.75rem);
     }
 
     .container {
       width: 100%;
       max-width: var(--container-max);
       margin: 0 auto;
-      padding: 0 1.25rem;
+      padding: 0 1.35rem;
     }
 
-    /* Editorial Typography & Original Vertical Hairline Motif */
+    /* Editorial Typography */
     h1, h2, h3, h4 {
       color: var(--navy-900);
       font-family: var(--font-display);
       font-weight: 700;
       line-height: 1.22;
       margin: 0 0 1rem;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
 
     h1 {
-      font-size: clamp(2.1rem, 3.6vw, 3rem);
+      font-size: clamp(2.15rem, 3.6vw, 2.95rem);
     }
 
     h2 {
-      font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+      font-size: clamp(1.7rem, 2.7vw, 2.25rem);
     }
 
     h3 {
-      font-size: clamp(1.2rem, 1.8vw, 1.45rem);
-    }
-
-    .ruled-heading {
-      position: relative;
-      padding-left: 1.15rem;
-    }
-    .ruled-heading::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.12em;
-      bottom: 0.12em;
-      width: 3px;
-      background-color: var(--sky-accent);
+      font-size: clamp(1.15rem, 1.7vw, 1.38rem);
     }
 
     .eyebrow {
-      display: block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
       font-family: var(--font-sans);
-      font-size: 0.8125rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: var(--cta-blue);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background-color: var(--sky-accent);
     }
 
-    /* Buttons */
+    /* Refined Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      padding: 0.95rem 1.85rem;
+      gap: 0.55rem;
+      padding: 0.92rem 1.75rem;
       font-family: var(--font-sans);
-      font-size: 0.95rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
       text-decoration: none;
       border-radius: var(--radius-sm);
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+      transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-primary {
       background-color: var(--cta-blue);
       color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(13, 101, 184, 0.24);
     }
     .btn-primary:hover, .btn-primary:focus-visible {
       background-color: var(--cta-blue-hover);
       color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-white);
+      color: var(--navy-900);
+      border-color: var(--border-light);
+      box-shadow: var(--shadow-subtle);
+    }
+    .btn-secondary:hover, .btn-secondary:focus-visible {
+      border-color: var(--navy-900);
+      color: var(--navy-900);
     }
 
     .btn-outline-light {
-      background-color: rgba(9, 21, 41, 0.55);
+      background-color: rgba(255, 255, 255, 0.08);
       color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.45);
+      border-color: rgba(255, 255, 255, 0.32);
     }
     .btn-outline-light:hover, .btn-outline-light:focus-visible {
       background-color: #FFFFFF;
@@ -380,41 +414,41 @@
     .utility-bar {
       background-color: var(--navy-950);
       color: #CBD5E1;
-      font-size: 0.82rem;
+      font-size: 0.8125rem;
       border-bottom: 1px solid var(--border-dark);
-      padding: 0.5rem 0;
+      padding: 0.55rem 0;
     }
     .utility-inner {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem 1.5rem;
+      gap: 0.4rem 1.5rem;
     }
     .utility-bar a {
       color: #FFFFFF;
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 600;
     }
     .utility-bar a:hover {
       color: var(--sky-accent);
     }
 
-    /* Header & Zero-CLS Mega Menu */
+    /* Sticky Header & Accessible Mega Menu */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
       background-color: var(--navy-900);
       border-bottom: 1px solid var(--border-dark);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 6px 24px rgba(8, 19, 38, 0.16);
     }
 
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 82px;
+      min-height: 84px;
       gap: 1.25rem;
     }
 
@@ -425,16 +459,14 @@
       flex-shrink: 0;
     }
     .brand-logo img {
-      height: 52px;
+      height: 50px;
       width: auto;
       object-fit: contain;
     }
 
-    /* Desktop Nav */
     .desktop-nav {
       display: none;
     }
-
     @media (min-width: 1120px) {
       .desktop-nav {
         display: block;
@@ -450,13 +482,12 @@
       list-style: none;
       margin: 0;
       padding: 0;
-      gap: 0.25rem;
+      gap: 0.15rem;
     }
 
     .nav-item {
       position: relative;
     }
-
     .nav-item--mega {
       position: static;
     }
@@ -465,10 +496,10 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 1.75rem 0.85rem;
+      padding: 1.8rem 0.85rem;
       color: #F1F5F9;
-      font-size: 0.94rem;
-      font-weight: 600;
+      font-size: 0.93rem;
+      font-weight: 500;
       text-decoration: none;
       background: transparent;
       border: 0;
@@ -486,13 +517,12 @@
       height: 14px;
       transition: transform 0.2s ease;
     }
-
     .nav-item:hover .nav-trigger svg,
     .nav-item.is-open .nav-trigger svg {
       transform: rotate(180deg);
     }
 
-    /* Mega Panel (Hidden purely in CSS via opacity/transform -> Zero CLS) */
+    /* Mega Panel (Hidden in CSS via opacity/transform -> Zero CLS) */
     .mega-panel {
       position: absolute;
       left: 0;
@@ -501,7 +531,7 @@
       background-color: var(--surface-white);
       color: var(--ink-900);
       border-top: 3px solid var(--sky-accent);
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-light);
       box-shadow: var(--shadow-elevated);
       opacity: 0;
       visibility: hidden;
@@ -519,34 +549,25 @@
       transform: translateY(0);
     }
 
-    .mega-grid-pi {
+    .mega-grid-pi, .mega-grid-loc {
       display: grid;
-      grid-template-columns: 1fr 1fr 320px;
+      grid-template-columns: 1.15fr 1fr 330px;
       gap: 2.5rem;
-      padding: 2.25rem 1.25rem;
-      max-width: var(--container-max);
-      margin: 0 auto;
-    }
-
-    .mega-grid-loc {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr 320px;
-      gap: 2.5rem;
-      padding: 2.25rem 1.25rem;
+      padding: 2.25rem 1.35rem;
       max-width: var(--container-max);
       margin: 0 auto;
     }
 
     .mega-col-title {
       font-family: var(--font-sans);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--ink-500);
-      padding-bottom: 0.6rem;
+      padding-bottom: 0.65rem;
       margin-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-light);
     }
 
     .mega-links {
@@ -554,23 +575,22 @@
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 0.35rem;
+      gap: 0.3rem;
     }
 
     .mega-links a {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      padding: 0.42rem 0.6rem;
+      padding: 0.45rem 0.65rem;
       color: var(--navy-900);
       font-size: 0.92rem;
       font-weight: 600;
       text-decoration: none;
       border-radius: var(--radius-sm);
     }
-
     .mega-links a:hover {
-      background-color: var(--surface-ivory);
+      background-color: var(--surface-alabaster);
       color: var(--cta-blue);
     }
 
@@ -589,29 +609,29 @@
     .mega-callout {
       background-color: var(--navy-900);
       color: #FFFFFF;
-      padding: 1.6rem;
-      border-radius: var(--radius-sm);
+      padding: 1.75rem;
+      border-radius: var(--radius-md);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
     .mega-callout h4 {
       color: #FFFFFF;
-      font-size: 1.15rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.18rem;
+      margin-bottom: 0.55rem;
     }
     .mega-callout p {
       color: #CBD5E1;
-      font-size: 0.875rem;
-      line-height: 1.55;
-      margin: 0 0 1.25rem;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      margin: 0 0 1.35rem;
     }
 
     /* Header Actions */
     .header-actions {
       display: none;
       align-items: center;
-      gap: 1.15rem;
+      gap: 1.25rem;
     }
     @media (min-width: 1120px) {
       .header-actions {
@@ -619,17 +639,25 @@
       }
     }
     .header-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       color: #FFFFFF;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1rem;
       text-decoration: none;
       white-space: nowrap;
+    }
+    .header-phone svg {
+      width: 17px;
+      height: 17px;
+      color: var(--sky-accent);
     }
     .header-phone:hover {
       color: var(--sky-accent);
     }
 
-    /* Mobile Header Controls & Off-Canvas Drawer (Hidden via CSS before JS runs -> Zero CLS) */
+    /* Mobile Controls & Off-Canvas Drawer */
     .mobile-controls {
       display: flex;
       align-items: center;
@@ -715,15 +743,12 @@
       font-weight: 500;
     }
 
-    /* Hero Section (Zero Opacity Wait -> Fast LCP) */
+    /* Hero Section: Calm, Authoritative & Fast LCP */
     .hero {
       position: relative;
       background-color: var(--navy-950);
       color: #FFFFFF;
       overflow: hidden;
-      min-height: 540px;
-      display: flex;
-      align-items: center;
     }
 
     .hero-media {
@@ -750,61 +775,96 @@
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(95deg, rgba(9, 21, 41, 0.92) 0%, rgba(17, 39, 75, 0.82) 55%, rgba(9, 21, 41, 0.62) 100%);
+      background: linear-gradient(96deg, rgba(8, 19, 38, 0.93) 0%, rgba(15, 35, 66, 0.84) 54%, rgba(8, 19, 38, 0.64) 100%);
     }
 
-    .hero-content {
+    .hero-inner {
       position: relative;
       z-index: 2;
-      padding: 4.5rem 0 5rem;
-      max-width: 780px;
+      padding: clamp(4rem, 7vw, 6.25rem) 0 clamp(3.5rem, 6vw, 5.25rem);
+      max-width: 760px;
     }
 
     .hero-kicker {
-      display: inline-block;
-      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--sky-accent);
-      border-left: 3px solid var(--sky-accent);
-      padding-left: 0.75rem;
       margin-bottom: 1.15rem;
+    }
+    .hero-kicker::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background-color: var(--sky-accent);
     }
 
     .hero-slogan {
       font-family: var(--font-display);
-      font-size: clamp(2.5rem, 5.2vw, 4.15rem);
+      font-size: clamp(2.55rem, 5vw, 4.1rem);
       font-weight: 700;
-      line-height: 1.08;
+      line-height: 1.09;
       color: #FFFFFF;
       margin: 0 0 1.25rem;
     }
 
     .hero-sub {
-      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      font-size: clamp(1.12rem, 1.9vw, 1.35rem);
       color: #E2E8F0;
       margin: 0 0 2.25rem;
-      max-width: 620px;
-      line-height: 1.5;
+      max-width: 600px;
+      line-height: 1.55;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Immediate Reassurance Proof Strip */
+    .hero-proof-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem 1.75rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    @media (min-width: 680px) {
+      .hero-proof-bar {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .proof-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+    .proof-stat span {
+      display: block;
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      margin-top: 0.25rem;
     }
 
     /* Accolades Strip */
     .accolades-bar {
-      background-color: var(--surface-ivory);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 2.25rem 0;
+      background-color: var(--surface-alabaster);
+      border-bottom: 1px solid var(--border-light);
+      padding: 2rem 0;
     }
     .accolades-inner {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.5rem;
+      gap: 1.25rem;
       align-items: center;
     }
     @media (min-width: 900px) {
@@ -814,11 +874,11 @@
     }
     .accolades-label {
       font-family: var(--font-display);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--navy-900);
       border-left: 3px solid var(--sky-accent);
-      padding-left: 0.9rem;
+      padding-left: 0.85rem;
     }
     .accolades-list {
       list-style: none;
@@ -836,22 +896,23 @@
       }
     }
     .accolades-list img {
-      max-height: 68px;
+      max-height: 62px;
       width: auto;
       object-fit: contain;
     }
 
-    /* Generic Section Spacing */
+    /* Sections */
     .section {
-      padding: clamp(3.75rem, 6vw, 5.75rem) 0;
+      padding: clamp(4rem, 6.5vw, 6rem) 0;
     }
-    .section--ivory {
-      background-color: var(--surface-ivory);
+    .section--alabaster {
+      background-color: var(--surface-alabaster);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
     }
     .section--navy {
       background-color: var(--navy-900);
       color: #FFFFFF;
-      position: relative;
     }
     .section--navy h2,
     .section--navy h3 {
@@ -875,77 +936,74 @@
       }
     }
 
-    .intro-sub {
+    .intro-subtitle {
       font-family: var(--font-sans);
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-size: 1.1rem;
+      font-weight: 600;
       color: var(--cta-blue);
-      margin-top: -0.4rem;
+      margin-top: -0.35rem;
       margin-bottom: 1.5rem;
     }
 
-    .callout-banner {
+    .reassurance-note {
       margin-top: 2rem;
       padding: 1.5rem 1.75rem;
-      background-color: var(--surface-tint);
+      background-color: var(--surface-alabaster);
+      border: 1px solid var(--border-light);
       border-left: 4px solid var(--cta-blue);
+      border-radius: var(--radius-sm);
       color: var(--ink-900);
-      font-size: 1rem;
+      font-size: 0.98rem;
       line-height: 1.65;
     }
-    .callout-banner p {
+    .reassurance-note p {
       margin: 0;
     }
 
-    /* Architectural Layered Photo Composition (Replaces JS Parallax) */
-    .photo-stack {
+    /* Layered Editorial Photo Composition */
+    .photo-composition {
       position: relative;
       padding-bottom: 2.5rem;
     }
-    .photo-primary {
-      border-radius: var(--radius-sm);
+    .photo-main {
+      border-radius: var(--radius-md);
       overflow: hidden;
       box-shadow: var(--shadow-card);
       aspect-ratio: 4 / 5;
-      background-color: var(--surface-tint);
+      background-color: var(--surface-slate);
     }
-    .photo-primary img {
+    .photo-main img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-    .photo-secondary {
-      width: 58%;
-      margin-top: -28%;
+    .photo-inset {
+      width: 56%;
+      margin-top: -26%;
       margin-left: auto;
       position: relative;
       z-index: 2;
       border: 8px solid var(--surface-white);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-md);
       box-shadow: var(--shadow-elevated);
       aspect-ratio: 4 / 3;
       background-color: var(--navy-800);
       overflow: hidden;
     }
-    .photo-secondary img {
+    .photo-inset img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
     /* Practice Areas Grid */
-    .section-header-center {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 3rem;
-    }
-    .section-header-center h2::after {
-      content: "";
-      display: block;
-      width: 48px;
-      height: 3px;
-      background-color: var(--sky-accent);
-      margin: 1rem auto 0;
+    .section-header-split {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
     }
 
     .practice-grid {
@@ -954,7 +1012,7 @@
       padding: 0;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.25rem;
+      gap: 1.15rem;
     }
     @media (min-width: 600px) {
       .practice-grid {
@@ -972,9 +1030,9 @@
       flex-direction: column;
       justify-content: space-between;
       padding: 1.85rem 1.5rem;
-      background-color: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: var(--radius-sm);
+      background-color: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
       color: #FFFFFF;
       text-decoration: none;
       transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
@@ -986,14 +1044,14 @@
       transform: translateY(-2px);
     }
     .practice-icon {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       color: var(--sky-accent);
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.35rem;
     }
     .practice-title {
       font-family: var(--font-display);
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: #FFFFFF;
       display: flex;
@@ -1002,45 +1060,94 @@
       gap: 0.5rem;
     }
 
-    /* Editorial Bullet Lists */
-    .editorial-prose h2 {
-      margin-top: 2.5rem;
+    /* Answer-First Editorial Blocks + Progressive Disclosure Drawers */
+    .answer-block {
+      padding-bottom: 2.25rem;
+      margin-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border-light);
     }
-    .editorial-prose h2:first-child {
-      margin-top: 0;
+    .answer-block:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: 0;
     }
+
+    .disclosure-drawer {
+      margin-top: 1.15rem;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-white);
+      box-shadow: var(--shadow-subtle);
+    }
+    .disclosure-drawer summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.9rem 1.2rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      user-select: none;
+    }
+    .disclosure-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+    .disclosure-drawer summary:hover {
+      color: var(--cta-blue);
+    }
+    .disclosure-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--cta-blue);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .disclosure-drawer[open] .disclosure-chevron {
+      transform: rotate(180deg);
+    }
+    .disclosure-body {
+      padding: 0.25rem 1.25rem 1.25rem;
+      border-top: 1px solid var(--border-light);
+      background-color: var(--surface-alabaster);
+    }
+
     .editorial-list {
       list-style: none;
-      margin: 1.15rem 0 1.75rem;
+      margin: 0.85rem 0 0;
       padding: 0;
       display: grid;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
     .editorial-list li {
       position: relative;
-      padding-left: 1.5rem;
+      padding-left: 1.4rem;
+      font-size: 0.96rem;
       line-height: 1.6;
     }
     .editorial-list li::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 0.62em;
-      width: 7px;
-      height: 7px;
+      top: 0.65em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
       background-color: var(--cta-blue);
     }
 
     /* Sticky 4 Pillars Sidebar */
-    .pillars-panel {
+    .pillars-card {
       background-color: var(--navy-900);
       color: #FFFFFF;
-      padding: 2.25rem;
-      border-radius: var(--radius-sm);
+      padding: 2.35rem;
+      border-radius: var(--radius-md);
       box-shadow: var(--shadow-card);
     }
     @media (min-width: 992px) {
-      .pillars-panel {
+      .pillars-card {
         position: sticky;
         top: 108px;
       }
@@ -1054,7 +1161,7 @@
     }
     .pillar-item {
       display: grid;
-      grid-template-columns: 42px 1fr;
+      grid-template-columns: 38px 1fr;
       gap: 1rem;
       padding-bottom: 1.75rem;
       border-bottom: 1px solid var(--border-dark);
@@ -1064,30 +1171,30 @@
       border-bottom: 0;
     }
     .pillar-icon {
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
       color: var(--sky-accent);
       margin-top: 0.15rem;
     }
     .pillar-item h3 {
       color: #FFFFFF;
-      font-size: 1.15rem;
-      margin-bottom: 0.4rem;
+      font-size: 1.12rem;
+      margin-bottom: 0.35rem;
     }
     .pillar-item p {
       color: #CBD5E1;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       margin: 0;
       line-height: 1.6;
     }
 
-    /* Video Showcase Frame */
+    /* Video Showcase */
     .video-frame {
       background-color: var(--navy-950);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-md);
       overflow: hidden;
       box-shadow: var(--shadow-elevated);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-light);
       aspect-ratio: 16 / 9;
     }
     .video-frame video {
@@ -1102,16 +1209,17 @@
       }
     }
 
-    /* FAQ Accordion (Crawlable Semantic <details>) */
+    /* FAQ Accordion */
     .faq-list {
       display: grid;
       gap: 0.85rem;
       margin-bottom: 2rem;
     }
     .faq-item {
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-light);
       border-radius: var(--radius-sm);
       background-color: var(--surface-white);
+      box-shadow: var(--shadow-subtle);
     }
     .faq-item summary {
       list-style: none;
@@ -1127,14 +1235,15 @@
     }
     .faq-item h3 {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       color: var(--navy-900);
     }
     .faq-indicator {
       flex-shrink: 0;
-      width: 26px;
-      height: 26px;
-      border: 1px solid var(--border-subtle);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1149,7 +1258,7 @@
     .faq-answer {
       padding: 0 1.35rem 1.35rem;
       color: var(--ink-700);
-      border-top: 1px solid var(--surface-ivory);
+      border-top: 1px solid var(--surface-alabaster);
     }
     .faq-answer p {
       margin: 0.85rem 0 0;
@@ -1171,10 +1280,9 @@
     }
     .review-card {
       background-color: var(--surface-white);
-      border: 1px solid var(--border-subtle);
-      border-top: 3px solid var(--navy-900);
-      border-radius: var(--radius-sm);
-      padding: 2rem;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 2.1rem;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
@@ -1195,13 +1303,13 @@
     .review-title {
       display: block;
       font-family: var(--font-display);
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       color: var(--navy-900);
       margin-bottom: 0.75rem;
     }
     .review-quote {
       color: var(--ink-700);
-      font-size: 0.98rem;
+      font-size: 0.97rem;
       margin: 0 0 1.5rem;
     }
     .review-author {
@@ -1211,33 +1319,97 @@
       font-size: 0.92rem;
     }
 
-    /* Consultation & CLS-Safe Form Container */
+    /* Asymmetric 2-Column Consultation Split (Replaces Clunky Centered Box) */
     .consult-section {
       background-color: var(--navy-950);
       color: #FFFFFF;
-      padding: clamp(4rem, 6vw, 6rem) 0;
-      border-top: 4px solid var(--sky-accent);
+      padding: clamp(4.25rem, 6.5vw, 6.25rem) 0;
+      border-top: 3px solid var(--sky-accent);
     }
-    .consult-box {
-      max-width: 860px;
-      margin: 0 auto;
+    .consult-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    @media (min-width: 992px) {
+      .consult-grid {
+        grid-template-columns: 5fr 7fr;
+        gap: 4rem;
+      }
+    }
+    .consult-copy h2 {
+      color: #FFFFFF;
+      margin-bottom: 1rem;
+    }
+    .consult-copy p {
+      color: #CBD5E1;
+      font-size: 1.05rem;
+      margin: 0 0 1.75rem;
+    }
+    .consult-steps {
+      list-style: none;
+      margin: 0 0 2rem;
+      padding: 0;
+      display: grid;
+      gap: 1rem;
+    }
+    .consult-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      color: #E2E8F0;
+      font-size: 0.95rem;
+    }
+    .step-badge {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: rgba(46, 163, 242, 0.18);
+      border: 1px solid var(--sky-accent);
+      color: var(--sky-accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.15rem;
+    }
+    .consult-direct-call {
+      padding: 1.35rem 1.5rem;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+    }
+    .consult-direct-call span {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #94A3B8;
+      margin-bottom: 0.25rem;
+    }
+    .consult-direct-call a {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+    .consult-direct-call a:hover {
+      color: var(--sky-accent);
+    }
+
+    .consult-form-card {
       background-color: var(--surface-white);
       color: var(--ink-900);
-      border-radius: var(--radius-sm);
-      padding: clamp(1.75rem, 4vw, 3rem);
+      border-radius: var(--radius-md);
+      padding: clamp(1.75rem, 3.5vw, 2.75rem);
       box-shadow: var(--shadow-elevated);
     }
-    .consult-header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-    .consult-header p {
-      color: var(--ink-700);
-      margin: 0.5rem 0 0;
-      font-size: 1.05rem;
-    }
     .intake-form-slot {
-      min-height: 420px; /* Reserves vertical height so async CRM form widget causes 0 CLS */
+      min-height: 400px; /* Reserves height so async CRM form causes 0 CLS */
       width: 100%;
     }
 
@@ -1245,7 +1417,7 @@
     .site-footer {
       background-color: var(--navy-900);
       color: #CBD5E1;
-      padding: 4rem 0 2.5rem;
+      padding: 4.25rem 0 2.5rem;
       border-top: 1px solid var(--border-dark);
     }
     .footer-grid {
@@ -1257,19 +1429,19 @@
     }
     @media (min-width: 960px) {
       .footer-grid {
-        grid-template-columns: 280px 180px 1fr;
+        grid-template-columns: 270px 180px 1fr;
         gap: 3rem;
       }
     }
     .footer-heading {
       display: block;
       font-family: var(--font-sans);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: var(--sky-accent);
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.1rem;
     }
     .footer-phone {
       display: inline-block;
@@ -1277,7 +1449,7 @@
       font-weight: 700;
       color: #FFFFFF;
       text-decoration: none;
-      margin: 0.35rem 0 1.25rem;
+      margin: 0.25rem 0 1.25rem;
     }
     .footer-phone:hover {
       color: var(--sky-accent);
@@ -1292,7 +1464,7 @@
     .footer-nav a {
       color: #E2E8F0;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
     .footer-nav a:hover {
       color: var(--sky-accent);
@@ -1406,7 +1578,7 @@
     <div class="container utility-inner">
       <span>Proudly Serving Florida Injury Victims Since 2002 &bull; 24/7 Answering Service</span>
       <div>
-        <span>Free Consultation &bull; No Fee Unless We Win: </span>
+        <span>No Legal Fee Unless We Win &bull; Call 24/7: </span>
         <a href="tel:7279390000">727-939-0000</a>
       </div>
     </div>
@@ -1419,8 +1591,8 @@
         <img
           src="/images/brand/logo-light.2510280707303.png"
           alt="Andreopoulos Law"
-          width="240"
-          height="52"
+          width="230"
+          height="50"
         />
       </a>
 
@@ -1554,10 +1726,15 @@
         </ul>
       </nav>
 
-      <!-- Desktop Call & CTA -->
+      <!-- Desktop Call & Refined Consultation CTA -->
       <div class="header-actions">
-        <a class="header-phone" href="tel:7279390000">727-939-0000</a>
-        <a class="btn btn-primary" href="/contact-us/" style="padding: 0.72rem 1.25rem;">Schedule A Consult</a>
+        <a class="header-phone" href="tel:7279390000">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+          </svg>
+          727-939-0000
+        </a>
+        <a class="btn btn-primary" href="#schedule-consultation" style="padding: 0.72rem 1.3rem;">Schedule a Consultation</a>
       </div>
 
       <!-- Mobile Controls -->
@@ -1628,14 +1805,14 @@
       </ul>
 
       <div style="margin-top: 1.5rem; display: grid; gap: 0.75rem;">
-        <a class="btn btn-primary" href="/contact-us/">Schedule A Consult</a>
+        <a class="btn btn-primary" href="#schedule-consultation">Schedule a Consultation</a>
         <a class="btn btn-outline-light" href="tel:7279390000">Call 727-939-0000</a>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Hero Section: Styled Display Slogan (H1 comes cleanly in Main Content per SEO Audit) -->
+    <!-- Hero Section: Calm, High-Trust & Immediate Proof Strip -->
     <section class="hero" aria-label="Introduction">
       <div class="hero-media">
         <picture>
@@ -1671,34 +1848,54 @@
       </div>
 
       <div class="container">
-        <div class="hero-content">
+        <div class="hero-inner">
           <span class="hero-kicker">Proudly Serving Florida Since 2002</span>
           <p class="hero-slogan">Justice That Doesn’t Back Down</p>
           <p class="hero-sub">When a Fair Offer Isn’t on The Table, We’re Ready to Fight for You.</p>
+
           <div class="hero-actions">
-            <a class="btn btn-primary" href="/contact-us/">Contact Us</a>
+            <a class="btn btn-primary" href="#schedule-consultation">Schedule a Consultation</a>
             <a class="btn btn-outline-light" href="tel:7279390000">Call 727-939-0000</a>
+          </div>
+
+          <div class="hero-proof-bar">
+            <div class="proof-stat">
+              <strong>23+ Years</strong>
+              <span>Florida Injury Experience</span>
+            </div>
+            <div class="proof-stat">
+              <strong>88+ Trials</strong>
+              <span>Jury Trials Personally Tried</span>
+            </div>
+            <div class="proof-stat">
+              <strong>Direct Access</strong>
+              <span>Never Passed to Case Managers</span>
+            </div>
+            <div class="proof-stat">
+              <strong>Contingency Fee</strong>
+              <span>No Legal Fee Unless We Win</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Accolades Bar (Preserved Original Badges with Explicit Dimensions) -->
+    <!-- Accolades Strip -->
     <section class="accolades-bar" aria-label="Firm Accolades and Memberships">
       <div class="container accolades-inner">
         <div class="accolades-label">Andreopoulos Law</div>
         <ul class="accolades-list">
           <li>
-            <img src="/images/accolades/av.png" alt="AV Preeminent Rating by Martindale-Hubbell" width="160" height="64" loading="lazy" />
+            <img src="/images/accolades/av.png" alt="AV Preeminent Rating by Martindale-Hubbell" width="160" height="62" loading="lazy" />
           </li>
           <li>
-            <img src="/images/accolades/florida-bar-2.png.2510231143482.webp" alt="The Florida Bar Member" width="160" height="64" loading="lazy" />
+            <img src="/images/accolades/florida-bar-2.png.2510231143482.webp" alt="The Florida Bar Member" width="160" height="62" loading="lazy" />
           </li>
           <li>
-            <img src="/images/accolades/6f5704c46692bba4ed0a9e6dcaec315b.png.2510100705358.webp" alt="Avvo Rated Attorney" width="160" height="64" loading="lazy" />
+            <img src="/images/accolades/6f5704c46692bba4ed0a9e6dcaec315b.png.2510100705358.webp" alt="Avvo Rated Attorney" width="160" height="62" loading="lazy" />
           </li>
           <li>
-            <img src="/images/accolades/florida-justice.png.2510150613212.webp" alt="Florida Justice Association" width="160" height="64" loading="lazy" />
+            <img src="/images/accolades/florida-justice.png.2510150613212.webp" alt="Florida Justice Association" width="160" height="62" loading="lazy" />
           </li>
         </ul>
       </div>
@@ -1708,20 +1905,21 @@
     <section class="section">
       <div class="container split-grid">
         <div>
-          <h1 class="ruled-heading">Personal Injury Lawyer in Palm Harbor, FL</h1>
-          <h2 class="intro-sub">Serving Tarpon Springs, Largo &amp; Clearwater</h2>
+          <span class="eyebrow">Boutique Trial Firm</span>
+          <h1>Personal Injury Lawyer in Palm Harbor, FL</h1>
+          <h2 class="intro-subtitle">Serving Tarpon Springs, Largo &amp; Clearwater</h2>
 
           <p>At <a href="/about/">Andreopoulos Law</a>, we represent injury victims in Palm Harbor, Clearwater, Holiday, Largo, and surrounding areas. Founded in 2002, our firm has over 23 years of experience handling <a href="/personal-injury/">personal injury</a> cases involving serious accidents caused by negligence. Each case is personally managed by trial attorney John Andreopoulos, who has tried more than 88 jury trials, ensuring direct attorney involvement without passing clients to non-lawyers.</p>
 
           <p>We handle cases arising from collisions on major roads such as U.S. 19 and Tampa Road, which are known for heavy traffic and accident risk. Our team assists clients through medical treatment coordination, evidence gathering, insurance communication, and Florida negligence law requirements, allowing them to focus on recovery while we manage the legal process.</p>
 
-          <div class="callout-banner">
+          <div class="reassurance-note">
             <p><strong>Call us at <a href="tel:7279390000">727-939-0000</a> or <a href="/contact-us/">contact us online</a> for a free consultation with our Palm Harbor personal injury attorney. We have a 24/7 answering service and offer virtual appointments for your convenience.</strong></p>
           </div>
         </div>
 
-        <div class="photo-stack">
-          <div class="photo-primary">
+        <div class="photo-composition">
+          <div class="photo-main">
             <img
               src="/assets/pack/foreground/content-img.jpg.2510081159084.webp"
               alt="Trial Attorney John Andreopoulos representing Florida injury clients"
@@ -1730,7 +1928,7 @@
               loading="lazy"
             />
           </div>
-          <div class="photo-secondary">
+          <div class="photo-inset">
             <img
               src="/assets/pack/foreground/content-img-v2.jpg.2510081200359.webp"
               alt="Personal injury legal consultation in Palm Harbor"
@@ -1746,8 +1944,12 @@
     <!-- Practice Areas Grid -->
     <section class="section section--navy" aria-labelledby="services-heading">
       <div class="container">
-        <div class="section-header-center">
-          <h2 id="services-heading">Personal Injury Representation You Can Rely On</h2>
+        <div class="section-header-split">
+          <div>
+            <span class="eyebrow" style="color: var(--sky-accent);">Practice Areas</span>
+            <h2 id="services-heading" style="margin-bottom: 0;">Personal Injury Representation You Can Rely On</h2>
+          </div>
+          <a class="btn btn-outline-light" href="/personal-injury/">View All Services</a>
         </div>
 
         <ul class="practice-grid">
@@ -1816,59 +2018,96 @@
             </a>
           </li>
         </ul>
-
-        <div style="text-align: center; margin-top: 2.5rem;">
-          <a class="btn btn-primary" href="/personal-injury/">View All Services</a>
-        </div>
       </div>
     </section>
 
-    <!-- Cases We Handle, Trial Experience, Personalized Representation + 4 Firm Pillars -->
+    <!-- Answer-First Editorial Sections + Progressive Disclosure Drawers + Sticky 4 Pillars -->
     <section class="section">
       <div class="container split-grid">
-        <div class="editorial-prose">
-          <h2 class="ruled-heading">Personal Injury Cases We Handle</h2>
-          <p>At Andreopoulos Law, we represent clients in a wide range of accident and injury cases throughout Palm Harbor, Clearwater, Largo, Holiday, and surrounding Florida communities.</p>
-          <p><strong>Our practice is focused exclusively on personal injury law, including:</strong></p>
-          <ul class="editorial-list">
-            <li><a href="/personal-injury/car-accidents/">Car accidents</a> involving distracted, speeding, or reckless drivers</li>
-            <li><a href="/personal-injury/truck-accidents/">Truck</a> and commercial vehicle collisions</li>
-            <li><a href="/personal-injury/motorcycle-accidents/">Motorcycle accidents</a> and serious roadway injuries</li>
-            <li><a href="/personal-injury/pedestrian-accidents/">Pedestrian</a> and <a href="/personal-injury/bicycle-accidents/">bicycle accidents</a></li>
-            <li><a href="/personal-injury/slip-and-fall/">Slip and fall</a>/<a href="/personal-injury/premises-liability/">premises liability claims</a></li>
-            <li>Unsafe property and <a href="/personal-injury/negligent-security-attorney/">negligent security</a> cases</li>
-            <li>Dog bites and animal attacks</li>
-            <li>Workplace-related injury claims involving third-party negligence</li>
-            <li><a href="/personal-injury/wrongful-death/">Wrongful death</a> claims arising from fatal accidents</li>
-          </ul>
+        <div>
+          <!-- Block 1 -->
+          <div class="answer-block">
+            <h2>Personal Injury Cases We Handle</h2>
+            <p>At Andreopoulos Law, we represent clients in a wide range of accident and injury cases throughout Palm Harbor, Clearwater, Largo, Holiday, and surrounding Florida communities.</p>
 
-          <h2 class="ruled-heading">Proven Trial Experience That Matters</h2>
-          <p>Insurance companies know which lawyers are willing to take a case to trial and which are not. Andreopoulos Law is fully prepared to go to court when settlement offers fall short.</p>
-          <ul class="editorial-list">
-            <li>Extensive courtroom experience used as leverage in negotiations to pursue maximum compensation</li>
-            <li>Representation in a wide range of cases, including car accidents, slip and fall injuries, and other negligence claims</li>
-            <li>Every case is prepared from the start as if it will be decided by a Pinellas County jury</li>
-            <li>Detailed case building using police reports, witness statements, medical records, and photo or video evidence</li>
-            <li>Trial-ready strategy that often leads to more serious and favorable settlement discussions with insurers</li>
-            <li>Strong litigation posture that signals to insurance companies the case will not be undervalued or ignored</li>
-            <li>Focus on documenting the full extent of injuries, damages, and long-term impact before negotiations begin</li>
-          </ul>
+            <details class="disclosure-drawer">
+              <summary>
+                <span>Our practice is focused exclusively on personal injury law — view all case types</span>
+                <svg class="disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="disclosure-body">
+                <ul class="editorial-list">
+                  <li><a href="/personal-injury/car-accidents/">Car accidents</a> involving distracted, speeding, or reckless drivers</li>
+                  <li><a href="/personal-injury/truck-accidents/">Truck</a> and commercial vehicle collisions</li>
+                  <li><a href="/personal-injury/motorcycle-accidents/">Motorcycle accidents</a> and serious roadway injuries</li>
+                  <li><a href="/personal-injury/pedestrian-accidents/">Pedestrian</a> and <a href="/personal-injury/bicycle-accidents/">bicycle accidents</a></li>
+                  <li><a href="/personal-injury/slip-and-fall/">Slip and fall</a>/<a href="/personal-injury/premises-liability/">premises liability claims</a></li>
+                  <li>Unsafe property and <a href="/personal-injury/negligent-security-attorney/">negligent security</a> cases</li>
+                  <li>Dog bites and animal attacks</li>
+                  <li>Workplace-related injury claims involving third-party negligence</li>
+                  <li><a href="/personal-injury/wrongful-death/">Wrongful death</a> claims arising from fatal accidents</li>
+                </ul>
+              </div>
+            </details>
+          </div>
 
-          <h2 class="ruled-heading">Personalized Representation Every Step of the Way</h2>
-          <p>At our firm, we believe every client deserves individualized attention, clear communication, and compassionate legal support after an injury. We understand the physical, emotional, and financial stress that accidents can cause, and we are committed to guiding you through every stage of the legal process while keeping you informed and involved in your case.</p>
-          <ul class="editorial-list">
-            <li>At our firm, you are never just a case number; we provide personalized, compassionate representation focused on your specific injuries and needs.</li>
-            <li>Attorney Andreopoulos works directly with every client and maintains open communication throughout the case.</li>
-            <li>Multilingual support is available, including fluent Greek and Spanish translation services, to serve a diverse client base.</li>
-            <li>We prioritize accessibility, allowing clients to speak directly with their attorney and stay informed at every stage.</li>
-            <li>Each case is approached individually, taking into account your medical, financial, and personal circumstances.</li>
-            <li>We clearly explain the legal process—from dealing with insurance adjusters to deposition and trial preparation—so you know what to expect.</li>
-            <li>Our strategy is tailored to your situation, helping you make informed decisions about settlement, litigation, and your future.</li>
-          </ul>
+          <!-- Block 2 -->
+          <div class="answer-block">
+            <h2>Proven Trial Experience That Matters</h2>
+            <p>Insurance companies know which lawyers are willing to take a case to trial and which are not. Andreopoulos Law is fully prepared to go to court when settlement offers fall short.</p>
+
+            <details class="disclosure-drawer">
+              <summary>
+                <span>See how our courtroom preparation strengthens your claim</span>
+                <svg class="disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="disclosure-body">
+                <ul class="editorial-list">
+                  <li>Extensive courtroom experience used as leverage in negotiations to pursue maximum compensation</li>
+                  <li>Representation in a wide range of cases, including car accidents, slip and fall injuries, and other negligence claims</li>
+                  <li>Every case is prepared from the start as if it will be decided by a Pinellas County jury</li>
+                  <li>Detailed case building using police reports, witness statements, medical records, and photo or video evidence</li>
+                  <li>Trial-ready strategy that often leads to more serious and favorable settlement discussions with insurers</li>
+                  <li>Strong litigation posture that signals to insurance companies the case will not be undervalued or ignored</li>
+                  <li>Focus on documenting the full extent of injuries, damages, and long-term impact before negotiations begin</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- Block 3 -->
+          <div class="answer-block">
+            <h2>Personalized Representation Every Step of the Way</h2>
+            <p>At our firm, we believe every client deserves individualized attention, clear communication, and compassionate legal support after an injury. We understand the physical, emotional, and financial stress that accidents can cause, and we are committed to guiding you through every stage of the legal process while keeping you informed and involved in your case.</p>
+
+            <details class="disclosure-drawer">
+              <summary>
+                <span>Learn what direct attorney representation looks like at our firm</span>
+                <svg class="disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="disclosure-body">
+                <ul class="editorial-list">
+                  <li>At our firm, you are never just a case number; we provide personalized, compassionate representation focused on your specific injuries and needs.</li>
+                  <li>Attorney Andreopoulos works directly with every client and maintains open communication throughout the case.</li>
+                  <li>Multilingual support is available, including fluent Greek and Spanish translation services, to serve a diverse client base.</li>
+                  <li>We prioritize accessibility, allowing clients to speak directly with their attorney and stay informed at every stage.</li>
+                  <li>Each case is approached individually, taking into account your medical, financial, and personal circumstances.</li>
+                  <li>We clearly explain the legal process—from dealing with insurance adjusters to deposition and trial preparation—so you know what to expect.</li>
+                  <li>Our strategy is tailored to your situation, helping you make informed decisions about settlement, litigation, and your future.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
         </div>
 
-        <!-- Sticky 4 Firm Values Panel -->
-        <aside class="pillars-panel" aria-label="Our Core Commitments">
+        <!-- Sticky 4 Pillars Sidebar -->
+        <aside class="pillars-card" aria-label="Our Core Commitments">
           <ul class="pillars-list">
             <li class="pillar-item">
               <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -1912,9 +2151,13 @@
     </section>
 
     <!-- Brand Story Video & Palm Harbor Accident Guidance -->
-    <section class="section section--ivory">
+    <section class="section section--alabaster">
       <div class="container split-grid split-grid--equal">
         <div class="video-sticky-wrap">
+          <span class="eyebrow">Meet Your Trial Attorney</span>
+          <h2>Why Clients Choose Andreopoulos Law</h2>
+          <p style="margin-bottom: 1.5rem;"><strong>Floridians come to us and send their referrals for the following reasons:</strong></p>
+
           <!-- ================================================================ -->
           <!-- BRAND STORY VIDEO (SELF-HOSTED VIA GITHUB REPO)                  -->
           <!-- Upload video to: /assets/video/brand-story.mp4                   -->
@@ -1934,12 +2177,8 @@
               Your browser does not support HTML5 video.
             </video>
           </div>
-        </div>
 
-        <div class="editorial-prose">
-          <h2 class="ruled-heading">Why Clients Choose Andreopoulos Law</h2>
-          <p><strong>Floridians come to us and send their referrals for the following reasons:</strong></p>
-          <ul class="editorial-list">
+          <ul class="editorial-list" style="margin-top: 1.5rem;">
             <li>Over two decades of experience representing injury victims</li>
             <li>Local, experienced representation from a seasoned trial lawyer</li>
             <li><a href="/reviews/">Proven success</a> in and out of the courtroom</li>
@@ -1948,22 +2187,39 @@
             <li>Offices conveniently located in <a href="/areas-we-serve/clearwater/">Clearwater</a>, <a href="/areas-we-serve/holiday/">Holiday</a>, <a href="/areas-we-serve/palm-harbor/">Palm Harbor</a>, and <a href="/areas-we-serve/largo/">Largo</a></li>
             <li>Focused exclusively on personal injury law</li>
           </ul>
+        </div>
 
-          <h2 class="ruled-heading">What To Do After an Accident in Palm Harbor</h2>
-          <p>After an accident in Palm Harbor, taking the right steps early can protect both your health and your potential injury claim. Seeking prompt medical attention helps identify hidden injuries and creates important documentation, while gathering photos, witness information, and scene details can preserve key evidence.</p>
-          <ul class="editorial-list">
-            <li>Seek medical care immediately, even if injuries are not obvious, to ensure proper diagnosis and documentation.</li>
-            <li>If safe, take photos of the scene, vehicles, and any hazards involved.</li>
-            <li>Collect names and contact information of witnesses.</li>
-            <li>Avoid admitting fault or discussing the accident on social media.</li>
-            <li>Be cautious about giving recorded statements to insurance adjusters before understanding your rights.</li>
-            <li>Contact a personal injury attorney early so evidence can be preserved and the claim properly evaluated.</li>
-            <li>Legal guidance can help manage insurance communications and prevent statements that may harm your case.</li>
-          </ul>
+        <div>
+          <div class="answer-block">
+            <h2>What To Do After an Accident in Palm Harbor</h2>
+            <p>After an accident in Palm Harbor, taking the right steps early can protect both your health and your potential injury claim. Seeking prompt medical attention helps identify hidden injuries and creates important documentation, while gathering photos, witness information, and scene details can preserve key evidence.</p>
 
-          <h2 class="ruled-heading">Committed to Your Recovery in Palm Harbor</h2>
-          <p>We understand how an accident or deliberate action can impact your life, both physically and emotionally, as well as financially. While we cannot promise a specific outcome, we offer fierce advocacy and an unwavering commitment to achieving the best possible result, whether through negotiation or in civil court.</p>
-          <p>In many cases, recovery means more than paying immediate medical bills; it can also involve addressing future treatment needs, lost income, and the day-to-day ways an injury changes your life. We help you document your damages, work with your medical providers, and consider how ongoing pain or limitations may affect your ability to work or enjoy activities in the years ahead. By taking this broader view of your losses, an accident attorney Palm Harbor residents turn to for guidance can pursue a resolution that better supports your long-term well-being.</p>
+            <details class="disclosure-drawer">
+              <summary>
+                <span>Read the full 7-step post-accident checklist</span>
+                <svg class="disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="disclosure-body">
+                <ul class="editorial-list">
+                  <li>Seek medical care immediately, even if injuries are not obvious, to ensure proper diagnosis and documentation.</li>
+                  <li>If safe, take photos of the scene, vehicles, and any hazards involved.</li>
+                  <li>Collect names and contact information of witnesses.</li>
+                  <li>Avoid admitting fault or discussing the accident on social media.</li>
+                  <li>Be cautious about giving recorded statements to insurance adjusters before understanding your rights.</li>
+                  <li>Contact a personal injury attorney early so evidence can be preserved and the claim properly evaluated.</li>
+                  <li>Legal guidance can help manage insurance communications and prevent statements that may harm your case.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="answer-block">
+            <h2>Committed to Your Recovery in Palm Harbor</h2>
+            <p>We understand how an accident or deliberate action can impact your life, both physically and emotionally, as well as financially. While we cannot promise a specific outcome, we offer fierce advocacy and an unwavering commitment to achieving the best possible result, whether through negotiation or in civil court.</p>
+            <p>In many cases, recovery means more than paying immediate medical bills; it can also involve addressing future treatment needs, lost income, and the day-to-day ways an injury changes your life. We help you document your damages, work with your medical providers, and consider how ongoing pain or limitations may affect your ability to work or enjoy activities in the years ahead. By taking this broader view of your losses, an accident attorney Palm Harbor residents turn to for guidance can pursue a resolution that better supports your long-term well-being.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1972,7 +2228,8 @@
     <section class="section" aria-labelledby="faq-heading">
       <div class="container split-grid">
         <div>
-          <h2 id="faq-heading" class="ruled-heading">Frequently Asked Questions</h2>
+          <span class="eyebrow">Answers &amp; Guidance</span>
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
 
           <div class="faq-list">
             <details class="faq-item" open>
@@ -2026,12 +2283,12 @@
             </details>
           </div>
 
-          <div class="callout-banner">
+          <div class="reassurance-note">
             <p><strong>Schedule your free case evaluation with our Palm Harbor personal injury attorney today. Call <a href="tel:7279390000">727-939-0000</a> or <a href="/contact-us/">reach us online</a>. Learn how we can help you take the next step toward justice and recovery.</strong></p>
           </div>
         </div>
 
-        <div class="photo-primary">
+        <div class="photo-main">
           <img
             src="/assets/pack/foreground/content-img-v3.2510081207096.jpg"
             alt="Andreopoulos Law personal injury legal guidance in Pinellas County"
@@ -2043,10 +2300,16 @@
       </div>
     </section>
 
-    <!-- Client Reviews Section (Full Unedited Testimonials) -->
-    <section class="section section--ivory" aria-labelledby="reviews-heading">
+    <!-- Client Reviews Section -->
+    <section class="section section--alabaster" aria-labelledby="reviews-heading">
       <div class="container">
-        <h2 id="reviews-heading" class="ruled-heading" style="margin-bottom: 2.25rem;">Real Stories from Real Clients</h2>
+        <div class="section-header-split">
+          <div>
+            <span class="eyebrow">Client Testimonials</span>
+            <h2 id="reviews-heading" style="margin-bottom: 0;">Real Stories from Real Clients</h2>
+          </div>
+          <a class="btn btn-secondary" href="/reviews/">View All Reviews</a>
+        </div>
 
         <ul class="reviews-grid">
           <li>
@@ -2100,22 +2363,39 @@
             </blockquote>
           </li>
         </ul>
-
-        <div>
-          <a class="btn btn-primary" href="/reviews/">View All Reviews</a>
-        </div>
       </div>
     </section>
 
-    <!-- Free Consultation & Intake Form Section -->
-    <section class="consult-section" id="free-consultation" aria-labelledby="consult-heading">
-      <div class="container">
-        <div class="consult-box">
-          <div class="consult-header">
-            <h2 id="consult-heading">Schedule Your Free Consultation</h2>
-            <p>Call us at <a href="tel:7279390000"><strong>727-939-0000</strong></a> or fill out the form below to get started.</p>
-          </div>
+    <!-- Asymmetric 2-Column Consultation Split -->
+    <section class="consult-section" id="schedule-consultation" aria-labelledby="consult-heading">
+      <div class="container consult-grid">
+        <div class="consult-copy">
+          <span class="eyebrow" style="color: var(--sky-accent);">Next Steps</span>
+          <h2 id="consult-heading">Schedule a Consultation</h2>
+          <p>Call us at <a href="tel:7279390000" style="color: #FFFFFF;"><strong>727-939-0000</strong></a> or fill out the form to get started.</p>
 
+          <ul class="consult-steps">
+            <li>
+              <span class="step-badge">1</span>
+              <span><strong>Direct Attorney Review:</strong> Speak directly with trial attorney John Andreopoulos about what happened and your legal options.</span>
+            </li>
+            <li>
+              <span class="step-badge">2</span>
+              <span><strong>No Upfront Costs:</strong> You pay no attorney fees unless we recover compensation for you.</span>
+            </li>
+            <li>
+              <span class="step-badge">3</span>
+              <span><strong>In-Person or Virtual:</strong> Meet at our Palm Harbor, Clearwater, Largo, or Holiday office—or schedule a virtual appointment.</span>
+            </li>
+          </ul>
+
+          <div class="consult-direct-call">
+            <span>24/7 Answering Service</span>
+            <a href="tel:7279390000">727-939-0000</a>
+          </div>
+        </div>
+
+        <div class="consult-form-card">
           <div class="intake-form-slot">
             <!-- ================================================================ -->
             <!-- PASTE INTAKE FORM CODE BELOW THIS LINE                           -->
@@ -2241,7 +2521,6 @@
   <!-- Minimal Vanilla JS: Mobile Drawer, Keyboard Mega Menu & Deferred Desktop Video -->
   <script>
     (function () {
-      // Mobile Drawer Toggle
       var openBtn = document.getElementById('mobile-menu-open');
       var closeBtn = document.getElementById('mobile-menu-close');
       var drawer = document.getElementById('mobile-drawer');
@@ -2256,7 +2535,6 @@
       if (openBtn) openBtn.addEventListener('click', function () { setDrawer(true); });
       if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); });
 
-      // Accessible Mega Menu Click / Escape Key Support
       var megaItems = document.querySelectorAll('.nav-item--mega');
       megaItems.forEach(function (item) {
         var trigger = item.querySelector('.nav-trigger');
@@ -2296,7 +2574,6 @@
         }
       });
 
-      // Deferred Desktop-Only Hero Ambient Video (Zero Mobile LCP Penalty)
       window.addEventListener('load', function () {
         if (window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches) {
           var heroVid = document.getElementById('hero-ambient-video');
