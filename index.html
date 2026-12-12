@@ -56,7 +56,7 @@
         "@id": "https://www.flinjury.com/#organization",
         "name": "Andreopoulos Law",
         "url": "https://www.flinjury.com/",
-        "logo": "https://www.flinjury.com/images/logomark.png",
+        "logo": "https://www.flinjury.com/images/brand/logo-dark.2510280707303.png",
         "image": "https://www.flinjury.com/assets/Social-Share.jpg",
         "description": "Boutique Florida personal injury trial law firm founded in 2002, representing injury victims across Palm Harbor, Clearwater, Largo, Holiday, and Tarpon Springs.",
         "foundingDate": "2002",
@@ -208,7 +208,7 @@
   }
   </script>
 
-  <!-- Shared Design System CSS (Extractable to /assets/css/site.css across all pages) -->
+  <!-- Shared Design System CSS -->
   <style>
     @font-face {
       font-family: "Lora Fallback";
@@ -236,7 +236,7 @@
       --sky-accent: #2EA3F2;
       --cta-blue: #0D65B8;         /* WCAG AA 5.8:1 contrast ratio with #FFFFFF */
       --cta-blue-hover: #094C8C;
-      --warm-gold: #B68B3A;        /* Subtle editorial accent for law firm authority */
+      --warm-gold: #B68B3A;
       --surface-white: #FFFFFF;
       --surface-alabaster: #FAF9F6;
       --surface-slate: #F1F4F9;
@@ -960,10 +960,9 @@
       margin: 0;
     }
 
-    /* Layered Editorial Photo Composition */
+    /* Clean Single Photo Composition (Missing Corner Image Removed) */
     .photo-composition {
       position: relative;
-      padding-bottom: 2.5rem;
     }
     .photo-main {
       border-radius: var(--radius-md);
@@ -973,24 +972,6 @@
       background-color: var(--surface-slate);
     }
     .photo-main img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .photo-inset {
-      width: 56%;
-      margin-top: -26%;
-      margin-left: auto;
-      position: relative;
-      z-index: 2;
-      border: 8px solid var(--surface-white);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-elevated);
-      aspect-ratio: 4 / 3;
-      background-color: var(--navy-800);
-      overflow: hidden;
-    }
-    .photo-inset img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1319,7 +1300,7 @@
       font-size: 0.92rem;
     }
 
-    /* Asymmetric 2-Column Consultation Split (Replaces Clunky Centered Box) */
+    /* Asymmetric 2-Column Consultation Split */
     .consult-section {
       background-color: var(--navy-950);
       color: #FFFFFF;
@@ -1409,16 +1390,51 @@
       box-shadow: var(--shadow-elevated);
     }
     .intake-form-slot {
-      min-height: 400px; /* Reserves height so async CRM form causes 0 CLS */
+      min-height: 400px;
       width: 100%;
     }
 
-    /* Footer */
+    /* Footer with Controlled Logo Size & Downtown Tampa Skyline Banner */
     .site-footer {
+      position: relative;
       background-color: var(--navy-900);
       color: #CBD5E1;
-      padding: 4.25rem 0 2.5rem;
+      padding: 4.5rem 0 2.5rem;
       border-top: 1px solid var(--border-dark);
+      overflow: hidden;
+    }
+    .footer-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .footer-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      opacity: 0.22;
+    }
+    .footer-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 35, 66, 0.86) 0%, rgba(8, 19, 38, 0.95) 100%);
+    }
+    .site-footer > .container {
+      position: relative;
+      z-index: 1;
+    }
+    .footer-logo-link {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+    }
+    .footer-logo-link img {
+      height: 50px;
+      width: auto;
+      max-width: 220px;
+      object-fit: contain;
     }
     .footer-grid {
       display: grid;
@@ -1589,7 +1605,7 @@
     <div class="container header-inner">
       <a class="brand-logo" href="/" aria-label="Andreopoulos Law Home">
         <img
-          src="/images/logomark.png"
+          src="/images/brand/logo-light.2510280707303.png"
           alt="Andreopoulos Law"
           width="230"
           height="50"
@@ -1755,7 +1771,7 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
       <div class="mobile-drawer-header">
-        <img src="/images/logomark.png" alt="Andreopoulos Law" width="190" height="42" />
+        <img src="/images/brand/logo-light.2510280707303.png" alt="Andreopoulos Law" width="190" height="42" />
         <button class="icon-btn" type="button" id="mobile-menu-close" aria-label="Close Main Menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
@@ -1812,7 +1828,7 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section: Calm, High-Trust & Immediate Proof Strip -->
+    <!-- Hero Section: Ambient Video Background + High-Priority Fallback Image -->
     <section class="hero" aria-label="Introduction">
       <div class="hero-media">
         <picture>
@@ -1828,9 +1844,8 @@
         </picture>
 
         <!-- ================================================================ -->
-        <!-- HERO BACKGROUND VIDEO (DESKTOP ONLY - UPLOAD VIA GITHUB REPO)    -->
+        <!-- HERO BACKGROUND VIDEO (UPLOAD VIA GITHUB DESKTOP)                -->
         <!-- Place your compressed MP4 at: /assets/video/hero-ambient.mp4     -->
-        <!-- Mobile devices automatically skip downloading this video.        -->
         <!-- ================================================================ -->
         <video
           id="hero-ambient-video"
@@ -1838,7 +1853,8 @@
           loop
           playsinline
           preload="none"
-          data-desktop-src="/assets/video/hero-ambient.mp4"
+          poster="/assets/pack/background/mainstage-bg.jpg"
+          data-video-src="/assets/video/hero-ambient.mp4"
           aria-hidden="true"
         >
           <track kind="captions" src="/assets/video/hero-ambient-captions.vtt" srclang="en" label="English" />
@@ -1925,15 +1941,6 @@
               alt="Trial Attorney John Andreopoulos representing Florida injury clients"
               width="600"
               height="750"
-              loading="lazy"
-            />
-          </div>
-          <div class="photo-inset">
-            <img
-              src="/assets/pack/foreground/content-img-v2.jpg.2510081200359.webp"
-              alt="Personal injury legal consultation in Palm Harbor"
-              width="400"
-              height="300"
               loading="lazy"
             />
           </div>
@@ -2159,18 +2166,19 @@
           <p style="margin-bottom: 1.5rem;"><strong>Floridians come to us and send their referrals for the following reasons:</strong></p>
 
           <!-- ================================================================ -->
-          <!-- BRAND STORY VIDEO (SELF-HOSTED VIA GITHUB REPO)                  -->
+          <!-- BRAND STORY VIDEO (UPLOAD VIA GITHUB DESKTOP)                    -->
           <!-- Upload video to: /assets/video/brand-story.mp4                   -->
           <!-- Upload poster to: /assets/video/brand-story-poster.webp          -->
-          <!-- Upload captions to: /assets/video/brand-story-captions.vtt       -->
           <!-- ================================================================ -->
           <div class="video-frame">
             <video
               controls
-              preload="none"
+              preload="metadata"
+              playsinline
               width="1280"
               height="720"
               poster="/assets/video/brand-story-poster.webp"
+              aria-label="Andreopoulos Law Brand Story Video"
             >
               <source src="/assets/video/brand-story.mp4" type="video/mp4" />
               <track kind="captions" src="/assets/video/brand-story-captions.vtt" srclang="en" label="English Captions" default />
@@ -2415,13 +2423,23 @@
 
   <!-- Shared Universal Footer -->
   <footer class="site-footer">
+    <div class="footer-bg" aria-hidden="true">
+      <img
+        src="/images/downtown-tampa-skyline-footer-banner.png"
+        alt=""
+        width="1920"
+        height="540"
+        loading="lazy"
+      />
+    </div>
+
     <div class="container">
       <div class="footer-grid">
         <!-- Brand & Primary Phone -->
         <div>
-          <a href="/" aria-label="Andreopoulos Law Home" style="display: inline-block; margin-bottom: 1.25rem;">
+          <a class="footer-logo-link" href="/" aria-label="Andreopoulos Law Home">
             <img
-              src="/images/logomark.png"
+              src="/images/brand/logo-light.2510280707303.png"
               alt="Andreopoulos Law"
               width="220"
               height="48"
@@ -2432,10 +2450,9 @@
           <a class="footer-phone" href="tel:7279390000">727-939-0000</a>
 
           <div style="margin-top: 0.75rem;">
-            <!-- Replace with verified LinkedIn profile URL -->
             <a
               class="social-link"
-              href="https://www.linkedin.com/company/andreopoulos-law/"
+              href="https://www.linkedin.com/company/andreopoulos-law-firm/"
               aria-label="Andreopoulos Law on LinkedIn"
               target="_blank"
               rel="noopener noreferrer"
@@ -2519,7 +2536,7 @@
     </div>
   </footer>
 
-  <!-- Minimal Vanilla JS: Mobile Drawer, Keyboard Mega Menu & Deferred Desktop Video -->
+  <!-- Minimal Vanilla JS: Mobile Drawer, Keyboard Mega Menu & Deferred Hero Video -->
   <script>
     (function () {
       var openBtn = document.getElementById('mobile-menu-open');
@@ -2576,9 +2593,9 @@
       });
 
       window.addEventListener('load', function () {
-        if (window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches) {
+        if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
           var heroVid = document.getElementById('hero-ambient-video');
-          var src = heroVid && heroVid.getAttribute('data-desktop-src');
+          var src = heroVid && heroVid.getAttribute('data-video-src');
           if (heroVid && src) {
             heroVid.src = src;
             heroVid.addEventListener('canplay', function () {
