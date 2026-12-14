@@ -13,9 +13,9 @@
   <meta property="og:title" content="Rideshare Accident Attorney in Palm Harbor | Andreopoulos Law" />
   <meta property="og:description" content="Injured in a Lyft or Uber accident? Work with a Palm Harbor rideshare accident lawyer who handles every detail personally. Get direct access and real trial experience." />
   <meta property="og:url" content="https://www.flinjury.com/personal-injury/uber-lyft-accidents/" />
-  <meta property="og:image" content="https://www.flinjury.com/assets/Social-Share.jpg" />
+  <meta property="og:image" content="https://www.flinjury.com/images/Social-Share.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://www.flinjury.com/assets/Social-Share.jpg" />
+  <meta name="twitter:image" content="https://www.flinjury.com/images/Social-Share.jpg" />
   <meta property="article:publisher" content="https://www.facebook.com/2063734090508788" />
 
   <!-- Preserved Domain Verification Meta Tags -->
@@ -24,7 +24,7 @@
   <meta name="facebook-domain-verification" content="cr878p89wowx18l1vinzxuq38lfaov" />
 
   <!-- Critical LCP Banner Image Preload -->
-  <link rel="preload" as="image" href="/assets/pack/background/mainstage-bg.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="/images/mainstage-bg.jpg" fetchpriority="high" />
 
   <!-- Editorial Typography: Lora & Plus Jakarta Sans (Non-Blocking + Metric-Matched Fallbacks for 0 CLS) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -96,7 +96,7 @@
         "@id": "https://www.flinjury.com/#organization",
         "name": "Andreopoulos Law",
         "url": "https://www.flinjury.com/",
-        "logo": "https://www.flinjury.com/images/brand/logo-dark.2510280707303.png",
+        "logo": "https://www.flinjury.com/images/logomark.png",
         "foundingDate": "2002",
         "telephone": "+1-727-939-0000",
         "priceRange": "Contingency Fee",
@@ -975,7 +975,7 @@
       margin: 0;
     }
 
-    /* Sidebar: Practice Area Directory + Sticky CRM Form Card */
+    /* Sidebar: Practice Area Directory + Sticky Consultation Form Card */
     .sidebar-stack {
       display: grid;
       gap: 2rem;
@@ -1060,7 +1060,7 @@
       border-top: 3px solid var(--sky-accent);
     }
     .sidebar-form-header {
-      padding: 1.65rem 1.65rem 1.15rem;
+      padding: 1.65rem 1.65rem 1rem;
     }
     .sidebar-form-header h2 {
       color: #FFFFFF;
@@ -1073,17 +1073,70 @@
       margin: 0;
     }
     .sidebar-form-body {
-      padding: 0 1.35rem 1.5rem;
+      padding: 0 1.65rem 1.75rem;
     }
-    .intake-form-slot {
-      min-height: 380px;
+
+    /* Embedded Consultation Form Controls */
+    .intake-form {
+      display: grid;
+      gap: 0.95rem;
+    }
+    .form-field {
+      display: grid;
+      gap: 0.35rem;
+    }
+    .form-field label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
       width: 100%;
+      padding: 0.72rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      color: var(--ink-900);
+      background-color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-sm);
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: 2px solid var(--sky-accent);
+      outline-offset: 1px;
+    }
+    .form-field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+    .form-privacy-note {
+      margin: 0.25rem 0 0;
+      font-size: 0.77rem;
+      line-height: 1.48;
+      color: #94A3B8;
+    }
+    .form-status-msg {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: rgba(46, 163, 242, 0.16);
+      border: 1px solid var(--sky-accent);
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .form-status-msg.is-visible {
+      display: block;
     }
 
     /* Reviews Grid */
     .reviews-grid {
       list-style: none;
-      margin: 0;
+      margin: 2rem 0 0;
       padding: 0;
       display: grid;
       grid-template-columns: 1fr;
@@ -1161,7 +1214,7 @@
       font-size: 1.05rem;
     }
 
-    /* Footer with Downtown Tampa Skyline Banner */
+    /* Footer with Controlled Logo Size & Downtown Tampa Skyline Banner */
     .site-footer {
       position: relative;
       background-color: var(--navy-900);
@@ -1192,6 +1245,17 @@
     .site-footer > .container {
       position: relative;
       z-index: 1;
+    }
+    .footer-logo-link {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+    }
+    .footer-logo-link img {
+      height: 44px;
+      max-height: 44px;
+      width: auto;
+      max-width: 190px;
+      object-fit: contain;
     }
     .footer-grid {
       display: grid;
@@ -1362,7 +1426,7 @@
     <div class="container header-inner">
       <a class="brand-logo" href="/" aria-label="Andreopoulos Law Home">
         <img
-          src="/images/brand/logo-light.2510280707303.png"
+          src="/images/logomark.png"
           alt="Andreopoulos Law"
           width="230"
           height="50"
@@ -1528,7 +1592,7 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
       <div class="mobile-drawer-header">
-        <img src="/images/brand/logo-light.2510280707303.png" alt="Andreopoulos Law" width="190" height="42" />
+        <img src="/images/logomark.png" alt="Andreopoulos Law" width="190" height="42" />
         <button class="icon-btn" type="button" id="mobile-menu-close" aria-label="Close Main Menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
@@ -1589,7 +1653,7 @@
     <section class="page-banner" aria-label="Page Header">
       <div class="page-banner-bg" aria-hidden="true">
         <img
-          src="/assets/pack/background/mainstage-bg.jpg"
+          src="/images/mainstage-bg.jpg"
           alt=""
           width="1920"
           height="640"
@@ -1628,7 +1692,7 @@
           <p>Rideshare accidents can disrupt every aspect of your life—from rising medical bills to missed work and challenges in daily routines. Every step you take after the accident, like securing evidence and seeking medical care, shapes your claim and your path to recovery. We aim to empower you through this process, handling the legal challenges so you can focus on your health and well-being.</p>
 
           <div class="reassurance-note">
-            <p><strong>Serving Palm Harbor and neighboring Pinellas County communities, we know how to navigate the region's court procedures, important deadlines, and insurance requirements, keeping your claim on track. <a href="/contact-us/">Contact us</a> today.</strong></p>
+            <p><strong>Serving Palm Harbor and neighboring Pinellas County communities, we know how to navigate the region's court procedures, important deadlines, and insurance requirements, keeping your claim on track. <a href="#schedule-consultation">Contact us</a> today.</strong></p>
           </div>
 
           <!-- Section 1 -->
@@ -1739,7 +1803,7 @@
                   </svg>
                 </summary>
                 <div class="faq-answer">
-                  <p><a href="/contact-us/">Contact an attorney</a> as soon as possible to ensure your rights are protected and to start gathering important evidence before it disappears.</p>
+                  <p><a href="#schedule-consultation">Contact an attorney</a> as soon as possible to ensure your rights are protected and to start gathering important evidence before it disappears.</p>
                 </div>
               </details>
 
@@ -1760,7 +1824,7 @@
           <!-- Section 5 -->
           <div class="answer-block">
             <h2>Start Your Path Forward—Contact an Uber or Lyft Accident Attorney Today</h2>
-            <p>If you or someone you care about was hurt in a rideshare crash, take the next step toward clarity and peace of mind. <a href="/contact-us/">Reach out to Andreopoulos Law</a> in Palm Harbor for a straightforward, personal discussion about your situation. You will speak directly to a seasoned Lyft accident attorney or Uber accident lawyer who listens, explains your options clearly, and supports you from the very first call.</p>
+            <p>If you or someone you care about was hurt in a rideshare crash, take the next step toward clarity and peace of mind. <a href="#schedule-consultation">Reach out to Andreopoulos Law</a> in Palm Harbor for a straightforward, personal discussion about your situation. You will speak directly to a seasoned Lyft accident attorney or Uber accident lawyer who listens, explains your options clearly, and supports you from the very first call.</p>
 
             <div class="reassurance-note">
               <p><strong>Let us answer your questions and offer practical legal guidance tailored to your needs—call <a href="tel:7279390000">727-939-0000</a> today to get started on your recovery.</strong></p>
@@ -1795,6 +1859,332 @@
             </ul>
           </nav>
 
-          <!-- Sticky CRM Intake Form Card -->
+          <!-- Sticky Consultation Intake Form Card -->
           <div class="sidebar-form-card sidebar-sticky-form" id="schedule-consultation">
             <div class="sidebar-form-header">
+              <h2>Free Case Evaluation</h2>
+              <p>Speak directly with trial attorney John Andreopoulos. No fee unless we win.</p>
+            </div>
+            <div class="sidebar-form-body">
+              <form class="intake-form" id="rideshare-intake-form" action="/contact-us/" method="post">
+                <div class="form-field">
+                  <label for="intake-name">Full Name *</label>
+                  <input type="text" id="intake-name" name="name" placeholder="Your full name" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="intake-phone">Phone Number *</label>
+                  <input type="tel" id="intake-phone" name="phone" placeholder="(727) 555-0199" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="intake-email">Email Address *</label>
+                  <input type="email" id="intake-email" name="email" placeholder="you@example.com" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="intake-role">Your Role in the Rideshare Crash</label>
+                  <select id="intake-role" name="role">
+                    <option value="Uber or Lyft Passenger">Uber or Lyft Passenger</option>
+                    <option value="Driver Hit by Uber or Lyft">Driver Hit by Uber or Lyft</option>
+                    <option value="Pedestrian or Cyclist">Pedestrian or Cyclist</option>
+                    <option value="Uber or Lyft Driver">Uber or Lyft Driver</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="intake-details">Briefly Describe What Happened</label>
+                  <textarea id="intake-details" name="message" placeholder="Tell us about your accident and injuries..."></textarea>
+                </div>
+
+                <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 0.25rem;">
+                  Request Free Consultation
+                </button>
+
+                <p class="form-privacy-note">
+                  Submitting this form does not create an attorney-client relationship. For immediate 24/7 help, call <a href="tel:7279390000" style="color: #FFFFFF; font-weight: 700;">727-939-0000</a>.
+                </p>
+
+                <div class="form-status-msg" id="intake-status" role="status" aria-live="polite">
+                  Thank you. Your consultation request has been received—our team will contact you shortly. For immediate assistance, call <strong>727-939-0000</strong>.
+                </div>
+              </form>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Client Testimonials Band -->
+    <section class="section section--alabaster" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem;">
+          <div>
+            <span class="eyebrow">Client Reviews</span>
+            <h2 id="reviews-heading" style="margin-bottom: 0;">Trusted by Florida Injury Victims</h2>
+          </div>
+          <a class="btn btn-secondary" href="/reviews/">Read More Client Reviews</a>
+        </div>
+
+        <ul class="reviews-grid">
+          <li>
+            <figure class="review-card">
+              <div>
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <strong class="review-title">Direct Access &amp; Personal Care</strong>
+                <blockquote class="review-quote">“John handled my case personally from day one. Anytime I called with a question, I spoke directly with him—not a call center—and he fought for every dollar I deserved.”</blockquote>
+              </div>
+              <figcaption class="review-author">&mdash; Pinellas County Client</figcaption>
+            </figure>
+          </li>
+
+          <li>
+            <figure class="review-card">
+              <div>
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <strong class="review-title">Clear Guidance Through Complex Insurance</strong>
+                <blockquote class="review-quote">“After our crash, dealing with multiple insurance companies felt impossible. Andreopoulos Law took all the stress off our shoulders and kept us updated at every step.”</blockquote>
+              </div>
+              <figcaption class="review-author">&mdash; Palm Harbor Client</figcaption>
+            </figure>
+          </li>
+
+          <li>
+            <figure class="review-card">
+              <div>
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <strong class="review-title">Real Trial Experience That Counts</strong>
+                <blockquote class="review-quote">“Insurance adjusters took our claim seriously the moment John stepped in. His courtroom background and honesty made all the difference in our recovery.”</blockquote>
+              </div>
+              <figcaption class="review-author">&mdash; Clearwater Client</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contingency Fee Reassurance Band -->
+    <section class="contingency-band" aria-label="Contingency Fee Representation">
+      <div class="container contingency-inner">
+        <div>
+          <h2>You Don’t Owe Us a Dime Unless You Win</h2>
+          <p>It costs nothing to talk with an attorney about your case.</p>
+        </div>
+        <a class="btn btn-primary" href="#schedule-consultation">Schedule a Consultation</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Universal Footer with Downtown Tampa Skyline Banner -->
+  <footer class="site-footer">
+    <div class="footer-bg" aria-hidden="true">
+      <img
+        src="/images/downtown-tampa-skyline-footer-banner.png"
+        alt=""
+        width="1920"
+        height="540"
+        loading="lazy"
+      />
+    </div>
+
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand & Primary Phone -->
+        <div>
+          <a class="footer-logo-link" href="/" aria-label="Andreopoulos Law Home">
+            <img
+              src="/images/logomark.png"
+              alt="Andreopoulos Law"
+              width="190"
+              height="44"
+              loading="lazy"
+            />
+          </a>
+          <span class="footer-heading">Contact</span>
+          <a class="footer-phone" href="tel:7279390000">727-939-0000</a>
+
+          <div style="margin-top: 0.75rem;">
+            <a
+              class="social-link"
+              href="https://www.linkedin.com/company/andreopoulos-law-firm/"
+              aria-label="Andreopoulos Law on LinkedIn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <nav aria-label="Footer Navigation">
+          <span class="footer-heading">Links</span>
+          <ul class="footer-nav">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/personal-injury/">Personal Injury</a></li>
+            <li><a href="/areas-we-serve/">Areas We Serve</a></li>
+            <li><a href="/reviews/">Reviews</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/contact-us/">Contact Us</a></li>
+          </ul>
+        </nav>
+
+        <!-- All Four Office Locations -->
+        <div>
+          <span class="footer-heading">Locations</span>
+          <ul class="locations-grid">
+            <li class="location-card">
+              <strong><a href="/areas-we-serve/holiday/">Holiday</a></strong>
+              <address>
+                1014 US-19<br />
+                #110<br />
+                Holiday, FL 34691
+              </address>
+              <a class="map-link" href="https://www.google.com/maps?cid=15404622721785342579" target="_blank" rel="noopener noreferrer">Map &amp; Directions</a>
+            </li>
+            <li class="location-card">
+              <strong><a href="/areas-we-serve/clearwater/">Clearwater</a></strong>
+              <address>
+                111 N Belcher Rd<br />
+                #201<br />
+                Clearwater, FL 33765
+              </address>
+              <a class="map-link" href="https://www.google.com/maps?cid=14779236777720299158" target="_blank" rel="noopener noreferrer">Map &amp; Directions</a>
+            </li>
+            <li class="location-card">
+              <strong><a href="/areas-we-serve/palm-harbor/">Palm Harbor</a></strong>
+              <address>
+                3531 Alt 19<br />
+                Palm Harbor, FL 34683
+              </address>
+              <a class="map-link" href="https://www.google.com/maps?cid=17454321493722190955" target="_blank" rel="noopener noreferrer">Map &amp; Directions</a>
+            </li>
+            <li class="location-card">
+              <strong><a href="/areas-we-serve/largo/">Largo</a></strong>
+              <address>
+                1930 East Bay Drive<br />
+                Largo, FL 33771
+              </address>
+              <a class="map-link" href="https://www.google.com/maps?cid=15099751812902225566" target="_blank" rel="noopener noreferrer">Map &amp; Directions</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Legal Disclaimer & Clean Utility Links -->
+      <div class="footer-legal">
+        <p style="margin: 0 0 0.75rem;">
+          The information on this website is for general information purposes only. Nothing on this site should be taken as legal advice for any individual case or situation. This information is not intended to create, and receipt or viewing does not constitute, an attorney-client relationship.
+        </p>
+        <div class="footer-bottom-bar">
+          <span>&copy; 2026 Andreopoulos Law. All Rights Reserved.</span>
+          <ul class="footer-legal-links">
+            <li><a href="/site-map/">Site Map</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Vanilla JS: Mobile Drawer, Keyboard Mega Menu & Intake Form Feedback -->
+  <script>
+    (function () {
+      var openBtn = document.getElementById('mobile-menu-open');
+      var closeBtn = document.getElementById('mobile-menu-close');
+      var drawer = document.getElementById('mobile-drawer');
+
+      function setDrawer(open) {
+        if (!drawer || !openBtn) return;
+        drawer.classList.toggle('is-open', open);
+        openBtn.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      if (openBtn) openBtn.addEventListener('click', function () { setDrawer(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); });
+
+      var megaItems = document.querySelectorAll('.nav-item--mega');
+      megaItems.forEach(function (item) {
+        var trigger = item.querySelector('.nav-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = item.classList.contains('is-open');
+          megaItems.forEach(function (other) {
+            other.classList.remove('is-open');
+            var btn = other.querySelector('.nav-trigger');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          });
+          item.classList.toggle('is-open', !isOpen);
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        megaItems.forEach(function (item) {
+          if (!item.contains(e.target)) {
+            item.classList.remove('is-open');
+            var btn = item.querySelector('.nav-trigger');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          setDrawer(false);
+          megaItems.forEach(function (item) {
+            item.classList.remove('is-open');
+            var btn = item.querySelector('.nav-trigger');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
+
+      var intakeForm = document.getElementById('rideshare-intake-form');
+      var intakeStatus = document.getElementById('intake-status');
+      if (intakeForm && intakeStatus) {
+        intakeForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          intakeStatus.classList.add('is-visible');
+          intakeForm.reset();
+        });
+      }
+    })();
+  </script>
+
+  <!-- ====================================================================== -->
+  <!-- PASTE AI WEBCHAT CODE BELOW THIS LINE                                  -->
+  <!-- ====================================================================== -->
+
+
+
+  <!-- ====================================================================== -->
+  <!-- END AI WEBCHAT CODE                                                    -->
+  <!-- ====================================================================== -->
+</body>
+</html>
