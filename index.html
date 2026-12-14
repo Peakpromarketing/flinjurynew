@@ -56,7 +56,7 @@
         "@id": "https://www.flinjury.com/#organization",
         "name": "Andreopoulos Law",
         "url": "https://www.flinjury.com/",
-        "logo": "https://www.flinjury.com/images/brand/logo-dark.2510280707303.png",
+        "logo": "https://www.flinjury.com/images/logomark.png",
         "image": "https://www.flinjury.com/images/Social-Share.jpg",
         "description": "Boutique Florida personal injury trial law firm founded in 2002, representing injury victims across Palm Harbor, Clearwater, Largo, Holiday, and Tarpon Springs.",
         "foundingDate": "2002",
@@ -766,10 +766,6 @@
     .hero-media video {
       position: absolute;
       inset: 0;
-      opacity: 0;
-      transition: opacity 0.6s ease;
-    }
-    .hero-media video.is-ready {
       opacity: 1;
     }
     .hero-overlay {
@@ -1606,7 +1602,7 @@
     <div class="container header-inner">
       <a class="brand-logo" href="/" aria-label="Andreopoulos Law Home">
         <img
-          src="/images/brand/logo-light.2510280707303.png"
+          src="/images/logomark.png"
           alt="Andreopoulos Law"
           width="230"
           height="50"
@@ -1772,7 +1768,7 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
       <div class="mobile-drawer-header">
-        <img src="/images/brand/logo-light.2510280707303.png" alt="Andreopoulos Law" width="190" height="42" />
+        <img src="/images/logomark.png" alt="Andreopoulos Law" width="190" height="42" />
         <button class="icon-btn" type="button" id="mobile-menu-close" aria-label="Close Main Menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
@@ -1846,12 +1842,13 @@
 
         <video
           id="hero-ambient-video"
+          autoplay
           muted
           loop
           playsinline
-          preload="none"
+          preload="auto"
           poster="/images/mainstage-bg.jpg"
-          data-video-src="https://pub-78522d3a941449b1b71f4eeb3b5d5b0f.r2.dev/Mainstage.mp4"
+          src="https://pub-78522d3a941449b1b71f4eeb3b5d5b0f.r2.dev/Mainstage.mp4"
           aria-hidden="true"
         ></video>
 
@@ -2428,7 +2425,7 @@
         <div>
           <a class="footer-logo-link" href="/" aria-label="Andreopoulos Law Home">
             <img
-              src="/images/brand/logo-light.2510280707303.png"
+              src="/images/logomark.png"
               alt="Andreopoulos Law"
               width="190"
               height="44"
@@ -2525,7 +2522,7 @@
     </div>
   </footer>
 
-  <!-- Minimal Vanilla JS: Mobile Drawer, Keyboard Mega Menu & Deferred Hero Video -->
+  <!-- Minimal Vanilla JS: Mobile Drawer, Keyboard Mega Menu & Hero Video Fallback -->
   <script>
     (function () {
       var openBtn = document.getElementById('mobile-menu-open');
@@ -2581,19 +2578,10 @@
         }
       });
 
-      window.addEventListener('load', function () {
-        if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-          var heroVid = document.getElementById('hero-ambient-video');
-          var src = heroVid && heroVid.getAttribute('data-video-src');
-          if (heroVid && src) {
-            heroVid.src = src;
-            heroVid.addEventListener('canplay', function () {
-              heroVid.classList.add('is-ready');
-              heroVid.play().catch(function () {});
-            }, { once: true });
-          }
-        }
-      });
+      var heroVid = document.getElementById('hero-ambient-video');
+      if (heroVid && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        heroVid.play().catch(function () {});
+      }
     })();
   </script>
 
