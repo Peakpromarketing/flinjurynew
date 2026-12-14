@@ -13,9 +13,9 @@
   <meta property="og:title" content="Palm Harbor Motorcycle Accident Lawyer | Andreopoulos Law" />
   <meta property="og:description" content="Put our 23+ years of focused experience to work for you in seeking fair and just compensation in motorcycle accident claims in and around Palm Harbor, FL." />
   <meta property="og:url" content="https://www.flinjury.com/personal-injury/motorcycle-accidents/" />
-  <meta property="og:image" content="https://www.flinjury.com/assets/Social-Share.jpg" />
+  <meta property="og:image" content="https://www.flinjury.com/images/Social-Share.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://www.flinjury.com/assets/Social-Share.jpg" />
+  <meta name="twitter:image" content="https://www.flinjury.com/images/Social-Share.jpg" />
   <meta property="article:publisher" content="https://www.facebook.com/2063734090508788" />
 
   <!-- Preserved Domain Verification Meta Tags -->
@@ -24,7 +24,7 @@
   <meta name="facebook-domain-verification" content="cr878p89wowx18l1vinzxuq38lfaov" />
 
   <!-- Critical LCP Banner Image Preload -->
-  <link rel="preload" as="image" href="/assets/pack/background/mainstage-bg.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="/images/mainstage-bg.jpg" fetchpriority="high" />
 
   <!-- Editorial Typography: Lora & Plus Jakarta Sans (Non-Blocking + Metric-Matched Fallbacks for 0 CLS) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -96,7 +96,7 @@
         "@id": "https://www.flinjury.com/#organization",
         "name": "Andreopoulos Law",
         "url": "https://www.flinjury.com/",
-        "logo": "https://www.flinjury.com/images/brand/logo-dark.2510280707303.png",
+        "logo": "https://www.flinjury.com/images/logomark.png",
         "foundingDate": "2002",
         "telephone": "+1-727-939-0000",
         "priceRange": "Contingency Fee",
@@ -118,9 +118,9 @@
         "@type": "VideoObject",
         "name": "Motorcycle Accident Legal Representation at Andreopoulos Law",
         "description": "Trial attorney John D. Andreopoulos explains how Andreopoulos Law advocates for injured motorcyclists across Palm Harbor, Tarpon Springs, Clearwater, and Largo.",
-        "thumbnailUrl": "https://www.flinjury.com/assets/video/motorcycle-accidents-poster.webp",
+        "thumbnailUrl": "https://www.flinjury.com/images/video-cover-flinjury-law.png",
         "uploadDate": "2026-06-01",
-        "contentUrl": "https://www.flinjury.com/assets/video/motorcycle-accidents.mp4"
+        "contentUrl": "https://pub-78522d3a941449b1b71f4eeb3b5d5b0f.r2.dev/Client-Testimonial-motorcycle.mp4"
       }
     ]
   }
@@ -1074,7 +1074,7 @@
       font-size: 1.05rem;
     }
 
-    /* Footer with Downtown Tampa Skyline Banner */
+    /* Footer with Controlled Logo Size & Downtown Tampa Skyline Banner */
     .site-footer {
       position: relative;
       background-color: var(--navy-900);
@@ -1105,6 +1105,17 @@
     .site-footer > .container {
       position: relative;
       z-index: 1;
+    }
+    .footer-logo-link {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+    }
+    .footer-logo-link img {
+      height: 44px;
+      max-height: 44px;
+      width: auto;
+      max-width: 190px;
+      object-fit: contain;
     }
     .footer-grid {
       display: grid;
@@ -1275,7 +1286,7 @@
     <div class="container header-inner">
       <a class="brand-logo" href="/" aria-label="Andreopoulos Law Home">
         <img
-          src="/images/brand/logo-light.2510280707303.png"
+          src="/images/logomark.png"
           alt="Andreopoulos Law"
           width="230"
           height="50"
@@ -1441,7 +1452,7 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
       <div class="mobile-drawer-header">
-        <img src="/images/brand/logo-light.2510280707303.png" alt="Andreopoulos Law" width="190" height="42" />
+        <img src="/images/logomark.png" alt="Andreopoulos Law" width="190" height="42" />
         <button class="icon-btn" type="button" id="mobile-menu-close" aria-label="Close Main Menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
@@ -1502,7 +1513,7 @@
     <section class="page-banner" aria-label="Page Header">
       <div class="page-banner-bg" aria-hidden="true">
         <img
-          src="/assets/pack/background/mainstage-bg.jpg"
+          src="/images/mainstage-bg.jpg"
           alt=""
           width="1920"
           height="640"
@@ -1544,23 +1555,17 @@
 
           <p>At Andreopoulos Law, we understand the unique challenges motorcycle accident victims face. Because <strong>we focus exclusively on <a href="/personal-injury/">personal injury</a> cases</strong>, we have the knowledge, skills, and resources to aggressively advocate for you in seeking the compensation to which you are entitled in claims and lawsuits.</p>
 
-          <!-- ================================================================ -->
-          <!-- MOTORCYCLE ACCIDENT VIDEO (SELF-HOSTED VIA GITHUB REPO)          -->
-          <!-- Upload video to: /assets/video/motorcycle-accidents.mp4          -->
-          <!-- Upload poster to: /assets/video/motorcycle-accidents-poster.webp -->
-          <!-- Upload captions to: /assets/video/motorcycle-accidents-captions.vtt -->
-          <!-- ================================================================ -->
           <div class="video-frame">
             <video
               controls
               playsinline
-              preload="none"
+              preload="metadata"
               width="1280"
               height="720"
-              poster="/assets/video/motorcycle-accidents-poster.webp"
+              poster="/images/video-cover-flinjury-law.png"
+              aria-label="Motorcycle Accident Client Testimonial Video"
             >
-              <source src="/assets/video/motorcycle-accidents.mp4" type="video/mp4" />
-              <track kind="captions" src="/assets/video/motorcycle-accidents-captions.vtt" srclang="en" label="English Captions" default />
+              <source src="https://pub-78522d3a941449b1b71f4eeb3b5d5b0f.r2.dev/Client-Testimonial-motorcycle.mp4" type="video/mp4" />
               Your browser does not support HTML5 video.
             </video>
           </div>
@@ -1837,12 +1842,12 @@
       <div class="footer-grid">
         <!-- Brand & Primary Phone -->
         <div>
-          <a href="/" aria-label="Andreopoulos Law Home" style="display: inline-block; margin-bottom: 1.25rem;">
+          <a class="footer-logo-link" href="/" aria-label="Andreopoulos Law Home">
             <img
-              src="/images/brand/logo-light.2510280707303.png"
+              src="/images/logomark.png"
               alt="Andreopoulos Law"
-              width="220"
-              height="48"
+              width="190"
+              height="44"
               loading="lazy"
             />
           </a>
